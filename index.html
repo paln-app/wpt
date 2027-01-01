@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطط الموجهين الأسبوعية</title>
+<!-- أيقونة التبويب (Favicon) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="image/winout.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="image/winout.png">
+  <link rel="shortcut icon" href="favicon.ico">
+
+  <!-- أيقونات أجهزة Apple / iOS عند الإضافة للشاشة الرئيسية -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <!-- ألوان شريط المتصفح والهاتف -->
+  <meta name="theme-color" content="#0f2342">
+  <meta name="msapplication-TileColor" content="#0f2342">
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-soft: #dbeafe;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --header-bg: #e2e8f0;
+    --success: #059669;
+    --danger: #dc2626;
+    --warning: #d97706;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+  header {
+    background: var(--primary); color: #fff; padding: 14px 18px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  header h1 { margin: 0; font-size: 18px; }
+  .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .container { max-width: 1200px; margin: 16px auto; padding: 0 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; margin-bottom: 14px;
+  }
+  .hidden { display: none !important; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 9px; font-size: 14px; background: #fff; margin-bottom: 10px;
+  }
+  button {
+    border: none; border-radius: 9px; padding: 10px 14px; font-size: 13px;
+    font-weight: 700; cursor: pointer;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-warning { background: var(--warning); color: #fff; padding: 6px 10px; font-size: 12px; }
+  .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 12px; }
+  .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.65); }
+  .week-nav {
+    background: var(--primary-soft); border-radius: 12px; padding: 10px 14px;
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; flex-wrap: wrap;
+  }
+  .week-nav strong { color: var(--primary); font-size: 15px; display: block; text-align: center; }
+  .week-nav small { color: #1e40af; display: block; text-align: center; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tab-btn { flex: 1; min-width: 140px; background: var(--header-bg); color: var(--text); padding: 11px; }
+  .tab-btn.active { background: var(--primary); color: #fff; }
+  .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { border: 1px solid var(--border); padding: 8px; text-align: right; vertical-align: top; }
+  th { background: var(--header-bg); color: var(--primary); text-align: center; }
+  .matrix-table { table-layout: fixed; min-width: 980px; }
+  .matrix-table th:first-child, .matrix-table td:first-child { width: 150px; background: #f8fafc; font-weight: 700; color: var(--primary); }
+  .plan-box {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 7px;
+    padding: 6px; margin-bottom: 6px;
+  }
+  .plan-box:last-child { margin-bottom: 0; }
+  .plan-type { color: var(--success); font-weight: 700; font-size: 11.5px; }
+  .err { color: var(--danger); font-size: 13px; margin-bottom: 8px; }
+  .print-header { display: none; text-align: center; margin-bottom: 12px; }
+  .badge {
+    display: inline-block; padding: 3px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; margin-left: 6px;
+  }
+  .badge-all { background: #dbeafe; color: #1e3a8a; }
+  .badge-private { background: #fef3c7; color: #92400e; }
+  .badge-task { background: #d1fae5; color: #065f46; }
+  .badge-msg { background: #ede9fe; color: #5b21b6; }
+  .dispatch-item {
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+    background: #f8fafc; margin-bottom: 10px;
+  }
+  .dispatch-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .filter-summary {
+    font-size: 12.5px; color: var(--muted); margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+  }
+  @media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    header, .no-print, .tabs, .week-nav { display: none !important; }
+    body { background: #fff; padding: 0; }
+    .card, .table-wrap { border: none; padding: 0; }
+    .print-header { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>خطط الموجهين الأسبوعية</h1>
+    <small id="userGreeting"></small>
+  </div>
+  <div class="header-actions">
+    <button id="changePassBtn" class="btn-outline hidden" onclick="window.appChangeMyPass()">تغيير كلمة السر</button>
+    <button id="logoutBtn" class="btn-outline hidden" onclick="window.appLogout()">خروج</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- تسجيل الدخول -->
+  <div id="loginCard" class="card" style="max-width:420px; margin:36px auto;">
+    <h2 style="text-align:center; color:var(--primary); margin-top:0;">تسجيل الدخول</h2>
+    <div id="loginErr" class="err hidden"></div>
+    <label>اسم المستخدم</label>
+    <input id="loginUser" type="text" autocomplete="off">
+    <label>كلمة السر</label>
+    <input id="loginPass" type="password">
+    <button id="loginBtn" class="btn-primary" style="width:100%;" onclick="window.appLogin()">دخول</button>
+  </div>
+
+  <!-- شريط التنقل بين الأسابيع -->
+  <div id="weekNav" class="week-nav hidden">
+    <button class="btn-primary" onclick="window.shiftWeek(-1)">▶ الأسبوع السابق</button>
+    <div>
+      <small>الأسبوع (يبدأ الأحد)</small>
+      <strong id="weekRangeText"></strong>
+    </div>
+    <button class="btn-primary" onclick="window.shiftWeek(1)">الأسبوع التالي ◀</button>
+  </div>
+
+  <!-- واجهة الموجه -->
+  <div id="mentorView" class="hidden">
+    <!-- صندوق الرسائل والمهام الواردة -->
+    <div class="card no-print">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; color:var(--primary);">الرسائل والمهام الواردة <span id="unreadBadge" class="badge badge-all">0</span></h3>
+      </div>
+      <div id="mentorDispatchesList"></div>
+    </div>
+
+    <div class="card no-print">
+      <h3 style="margin-top:0; color:var(--primary);">إضافة خطة يومية</h3>
+      <div class="grid-3">
+        <div>
+          <label>التاريخ (يحدد اليوم والأسبوع تلقائياً)</label>
+          <input id="planDate" type="date" onchange="window.onPlanDateChange()">
+        </div>
+        <div>
+          <label>اليوم (تلقائي)</label>
+          <input id="planDay" type="text" readonly>
+        </div>
+        <div>
+          <label>نوع المهمة</label>
+          <select id="planType">
+            <option>زيارة صفية</option>
+            <option>اجتماع / ورشة عمل</option>
+            <option>متابعة إدارية</option>
+            <option>درس ريادي</option>
+            <option>أعمال مكتبية</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label>المدرسة / الجهة</label>
+          <input id="planSchool" type="text" placeholder="اسم المدرسة أو الجهة">
+        </div>
+        <div>
+          <label>التفاصيل والملاحظات</label>
+          <input id="planNotes" type="text" placeholder="تفاصيل الزيارة أو الملاحظات">
+        </div>
+      </div>
+      <button id="savePlanBtn" class="btn-primary" onclick="window.appAddPlan()">حفظ وإرسال للمسؤول</button>
+    </div>
+
+    <div class="card">
+      <div class="print-header">
+        <h2 id="mentorPrintTitle"></h2>
+        <p id="mentorPrintSub"></p>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;" class="no-print">
+        <h3 style="margin:0;">خطتي لهذا الأسبوع</h3>
+        <button class="btn-success" onclick="window.appPrint()">طباعة</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>اليوم والتاريخ</th>
+              <th>المدرسة / الجهة</th>
+              <th>نوع المهمة</th>
+              <th>التفاصيل والملاحظات</th>
+              <th class="no-print">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="mentorTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- واجهة المسؤول -->
+  <div id="adminView" class="hidden">
+    <div class="tabs no-print">
+      <button id="tabPlans" class="tab-btn active" onclick="window.switchTab('plans')">الجدول الأسبوعي</button>
+      <button id="tabUsers" class="tab-btn" onclick="window.switchTab('users')">إدارة المستخدمين</button>
+      <button id="tabDispatches" class="tab-btn" onclick="window.switchTab('dispatches')">الرسائل والمهام</button>
+    </div>
+
+    <div id="adminPlansSection">
+      <div class="card no-print">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end;">
+          <div style="flex:1; min-width:200px; margin:0;">
+            <label>تصفية بالموجه</label>
+            <select id="mentorFilter" style="margin:0;" onchange="window.onMentorFilterChange()">
+              <option value="all">جميع الموجهين</option>
+            </select>
+          </div>
+          <button class="btn-success" onclick="window.appPrint()">طباعة الأسبوع للجميع</button>
+          <button class="btn-primary" onclick="window.appExportExcel()">تصدير Excel</button>
+          <button class="btn-success" onclick="window.appPrintExcel()">طباعة Excel</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="print-header">
+          <h2>الجدول الأسبوعي الشامل لخطط الموجهين</h2>
+          <p id="adminPrintSub"></p>
+        </div>
+        <div id="adminFilterSummary" class="filter-summary no-print"></div>
+        <div class="table-wrap">
+          <table class="matrix-table">
+            <thead id="adminMatrixHead"></thead>
+            <tbody id="adminMatrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminUsersSection" class="hidden no-print">
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--primary);">إضافة موجه / مسؤول</h3>
+        <div class="grid-3">
+          <div><label>الاسم الكامل</label><input id="newName" type="text"></div>
+          <div><label>اسم المستخدم</label><input id="newUser" type="text"></div>
+          <div><label>كلمة السر</label><input id="newPass" type="text"></div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>الصلاحية</label>
+            <select id="newRole">
+              <option value="mentor">موجه</option>
+              <option value="admin">مسؤول</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button class="btn-primary" style="width:100%; margin-bottom:10px;" onclick="window.appAddUser()">إضافة المستخدم</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>الاسم</th><th>المستخدم</th><th>كلمة السر</th><th>الصلاحية</th><th>إجراءات</th></tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="adminDispatchesSection" class="hidden no-print">
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--primary);">إرسال رسالة أو مهمة للموجهين</h3>
+        <div class="grid-3">
+          <div>
+            <label>النوع</label>
+            <select id="dispatchKind" onchange="window.toggleDueDateField()">
+              <option value="message">رسالة</option>
+              <option value="task">مهمة</option>
+            </select>
+          </div>
+          <div>
+            <label>الإرسال إلى</label>
+            <select id="dispatchScope" onchange="window.toggleTargetMentorField()">
+              <option value="all">جماعية (جميع الموجهين)</option>
+              <option value="private">خاصة (موجه محدد)</option>
+            </select>
+          </div>
+          <div id="dispatchTargetWrap" class="hidden">
+            <label>اختر الموجه</label>
+            <select id="dispatchTargetUser"></select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label>العنوان</label>
+            <input id="dispatchTitle" type="text" placeholder="مثال: تعميم عاجل أو إعداد تقرير">
+          </div>
+          <div id="dispatchDueWrap" class="hidden">
+            <label>تاريخ الاستحقاق (للمهام)</label>
+            <input id="dispatchDueDate" type="date">
+          </div>
+        </div>
+        <label>التفاصيل / نص الرسالة</label>
+        <textarea id="dispatchBody" rows="3" placeholder="اكتب نص الرسالة أو تفاصيل المهمة المطلوبة"></textarea>
+        <button class="btn-primary" onclick="window.appSendDispatch()">إرسال الآن</button>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--primary);">سجل الرسائل والمهام المرسلة</h3>
+        <div id="adminDispatchesList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
+    onSnapshot, query, where, orderBy, arrayUnion
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyA0GbAlat2F61j09ZdNp9XTs4ygY-eXkk4",
+    authDomain: "weekly-plans-1157d.firebaseapp.com",
+    projectId: "weekly-plans-1157d",
+    storageBucket: "weekly-plans-1157d.firebasestorage.app",
+    messagingSenderId: "8570885889",
+    appId: "1:8570885889:web:fd78d2703743ef35992d00"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"];
+  const DAY_ORDER = { "الأحد": 1, "الاثنين": 2, "الثلاثاء": 3, "الأربعاء": 4, "الخميس": 5 };
+
+  let currentUser = null;
+  let viewWeek = getWeekSunday(new Date());
+  let manualWeekNav = false;
+  let unsubPlans = null;
+  let unsubUsers = null;
+  let unsubDispatches = null;
+  let plansCache = [];
+  let usersCache = [];
+  let dispatchesCache = [];
+
+  function parseIso(str) {
+    const [y, m, d] = str.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function toIso(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, "0");
+    const d = String(date.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+  function getArabicDay(date) {
+    const map = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+    return map[date.getDay()];
+  }
+  function getWeekSunday(date) {
+    const copy = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    copy.setDate(copy.getDate() - copy.getDay());
+    return toIso(copy);
+  }
+  function shiftIsoDays(iso, delta) {
+    const d = parseIso(iso);
+    d.setDate(d.getDate() + delta);
+    return toIso(d);
+  }
+  function updateWeekLabel() {
+    const endIso = shiftIsoDays(viewWeek, 4);
+    const text = `${viewWeek.replaceAll("-", "/")}  ←  ${endIso.replaceAll("-", "/")}`;
+    document.getElementById("weekRangeText").textContent = text;
+    document.getElementById("adminPrintSub").textContent = `نطاق الأسبوع: ${text}`;
+    document.getElementById("mentorPrintSub").textContent = `نطاق الأسبوع: ${text}`;
+  }
+  function escapeHtml(str) {
+    return String(str || "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+  }
+
+  function matchesMentorFilter(plan, filterValue) {
+    if (!filterValue || filterValue === "all") return true;
+    const normalizedFilter = String(filterValue).trim().toLowerCase();
+    const planUser = String(plan.user || "").trim().toLowerCase();
+    const mentorObj = usersCache.find(u => String(u.user || "").trim().toLowerCase() === normalizedFilter);
+    const planName = String(plan.mentorName || "").trim();
+    const targetName = String(mentorObj?.name || "").trim();
+    return planUser === normalizedFilter || (targetName && planName === targetName);
+  }
+
+  function jumpToMentorLatestWeekIfNeeded(filterValue) {
+    if (manualWeekNav || !filterValue || filterValue === "all") return false;
+    const mentorPlans = plansCache.filter(p => matchesMentorFilter(p, filterValue));
+    const hasCurrentWeek = mentorPlans.some(p => p.week === viewWeek);
+    if (!hasCurrentWeek && mentorPlans.length > 0) {
+      const latestPlan = [...mentorPlans].sort((a, b) =>
+        String(b.date || b.week || "").localeCompare(String(a.date || a.week || ""))
+      )[0];
+      if (latestPlan?.week && latestPlan.week !== viewWeek) {
+        viewWeek = latestPlan.week;
+        updateWeekLabel();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  window.shiftWeek = function(deltaWeeks) {
+    manualWeekNav = true;
+    viewWeek = shiftIsoDays(viewWeek, deltaWeeks * 7);
+    updateWeekLabel();
+    if (currentUser?.role === "admin") renderAdminMatrix();
+    else renderMentorTable();
+  };
+
+  window.onMentorFilterChange = function() {
+    manualWeekNav = false;
+    const filter = document.getElementById("mentorFilter").value;
+    jumpToMentorLatestWeekIfNeeded(filter);
+    renderAdminMatrix();
+  };
+
+  window.onPlanDateChange = function() {
+    const val = document.getElementById("planDate").value;
+    if (!val) return;
+    const d = parseIso(val);
+    document.getElementById("planDay").value = getArabicDay(d);
+    viewWeek = getWeekSunday(d);
+    updateWeekLabel();
+    renderMentorTable();
+  };
+
+  window.switchTab = function(tab) {
+    document.getElementById("adminPlansSection").classList.toggle("hidden", tab !== "plans");
+    document.getElementById("adminUsersSection").classList.toggle("hidden", tab !== "users");
+    document.getElementById("adminDispatchesSection").classList.toggle("hidden", tab !== "dispatches");
+    document.getElementById("tabPlans").classList.toggle("active", tab === "plans");
+    document.getElementById("tabUsers").classList.toggle("active", tab === "users");
+    document.getElementById("tabDispatches").classList.toggle("active", tab === "dispatches");
+  };
+
+  window.toggleDueDateField = function() {
+    const isTask = document.getElementById("dispatchKind").value === "task";
+    document.getElementById("dispatchDueWrap").classList.toggle("hidden", !isTask);
+  };
+
+  window.toggleTargetMentorField = function() {
+    const isPrivate = document.getElementById("dispatchScope").value === "private";
+    document.getElementById("dispatchTargetWrap").classList.toggle("hidden", !isPrivate);
+  };
+
+  window.appLogin = async function() {
+    const u = document.getElementById("loginUser").value.trim().toLowerCase();
+    const p = document.getElementById("loginPass").value.trim();
+    const err = document.getElementById("loginErr");
+    if (!u || !p) { err.textContent = "يرجى إدخال اسم المستخدم وكلمة السر"; err.classList.remove("hidden"); return; }
+    err.classList.add("hidden");
+    try {
+      const adminRef = doc(db, "users", "admin");
+      if (!(await getDoc(adminRef)).exists()) {
+        await setDoc(adminRef, { user: "admin", pass: "1234", name: "المسؤول العام", role: "admin" });
+      }
+      const snap = await getDoc(doc(db, "users", u));
+      if (!snap.exists() || snap.data().pass !== p) {
+        err.textContent = "اسم المستخدم أو كلمة السر غير صحيحة";
+        err.classList.remove("hidden");
+        return;
+      }
+      currentUser = snap.data();
+      localStorage.setItem("wp_session_user", currentUser.user);
+      openApp();
+    } catch (e) {
+      err.textContent = "خطأ في الاتصال: " + e.message;
+      err.classList.remove("hidden");
+    }
+  };
+
+  window.appLogout = function() {
+    if (unsubPlans) unsubPlans();
+    if (unsubUsers) unsubUsers();
+    if (unsubDispatches) unsubDispatches();
+    currentUser = null;
+    localStorage.removeItem("wp_session_user");
+    location.reload();
+  };
+
+  function openApp() {
+    document.getElementById("loginCard").classList.add("hidden");
+    document.getElementById("logoutBtn").classList.remove("hidden");
+    document.getElementById("changePassBtn").classList.toggle("hidden", currentUser.role === "admin");
+    document.getElementById("weekNav").classList.remove("hidden");
+    document.getElementById("userGreeting").textContent = `مرحباً: ${currentUser.name}`;
+    updateWeekLabel();
+    startDispatchesListener();
+
+    if (currentUser.role === "admin") {
+      document.getElementById("adminView").classList.remove("hidden");
+      unsubUsers = onSnapshot(collection(db, "users"), snap => {
+        usersCache = snap.docs.map(d => d.data());
+        renderUsersTable();
+        refreshMentorFilter();
+        refreshDispatchTargets();
+        renderAdminMatrix();
+      });
+      unsubPlans = onSnapshot(collection(db, "weekly_plans"), snap => {
+        plansCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        const filter = document.getElementById("mentorFilter")?.value || "all";
+        jumpToMentorLatestWeekIfNeeded(filter);
+        renderAdminMatrix();
+      });
+    } else {
+      document.getElementById("mentorView").classList.remove("hidden");
+      document.getElementById("mentorPrintTitle").textContent = `الخطة الأسبوعية - ${currentUser.name}`;
+      const todayIso = toIso(new Date());
+      document.getElementById("planDate").value = todayIso;
+      document.getElementById("planDay").value = getArabicDay(new Date());
+
+      const q = query(collection(db, "weekly_plans"), where("user", "==", currentUser.user));
+      unsubPlans = onSnapshot(q, snap => {
+        plansCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderMentorTable();
+      });
+    }
+  }
+
+  window.appChangeMyPass = async function() {
+    if (!currentUser || currentUser.role === "admin") return;
+
+    const oldPass = prompt("أدخل كلمة السر الحالية:");
+    if (oldPass === null) return;
+    if (oldPass.trim() !== currentUser.pass) {
+      alert("كلمة السر الحالية غير صحيحة");
+      return;
+    }
+
+    const newPass = prompt("أدخل كلمة السر الجديدة:");
+    if (newPass === null) return;
+    const trimmed = newPass.trim();
+    if (trimmed.length < 4) {
+      alert("يرجى إدخال كلمة سر جديدة (4 أحرف أو أرقام على الأقل)");
+      return;
+    }
+
+    try {
+      await updateDoc(doc(db, "users", currentUser.user), { pass: trimmed });
+      currentUser.pass = trimmed;
+      alert("تم تحديث كلمة السر بنجاح");
+    } catch (e) {
+      alert("تعذر تحديث كلمة السر: " + e.message);
+    }
+  };
+
+  window.appAddPlan = async function() {
+    const dateVal = document.getElementById("planDate").value;
+    const dayVal = document.getElementById("planDay").value;
+    const typeVal = document.getElementById("planType").value;
+    const schoolVal = document.getElementById("planSchool").value.trim();
+    const notesVal = document.getElementById("planNotes").value.trim();
+    if (!dateVal || !schoolVal) { alert("يرجى اختيار التاريخ وإدخال اسم المدرسة"); return; }
+    const weekVal = getWeekSunday(parseIso(dateVal));
+
+    await addDoc(collection(db, "weekly_plans"), {
+      user: currentUser.user,
+      mentorName: currentUser.name,
+      week: weekVal,
+      date: dateVal,
+      day: dayVal,
+      school: schoolVal,
+      type: typeVal,
+      notes: notesVal
+    });
+    document.getElementById("planSchool").value = "";
+    document.getElementById("planNotes").value = "";
+  };
+
+  window.appDeletePlan = async function(id) {
+    if (confirm("حذف هذه المهمة؟")) await deleteDoc(doc(db, "weekly_plans", id));
+  };
+
+  function renderMentorTable() {
+    const list = plansCache
+      .filter(p => p.week === viewWeek)
+      .sort((a, b) => (DAY_ORDER[a.day] || 9) - (DAY_ORDER[b.day] || 9));
+    const tbody = document.getElementById("mentorTableBody");
+    tbody.innerHTML = list.length ? list.map(p => `
+      <tr>
+        <td><strong>${escapeHtml(p.day)}</strong><br><small>${escapeHtml(p.date || p.week)}</small></td>
+        <td>${escapeHtml(p.school)}</td>
+        <td class="plan-type">${escapeHtml(p.type)}</td>
+        <td>${escapeHtml(p.notes || "-")}</td>
+        <td class="no-print"><button class="btn-danger" onclick="window.appDeletePlan('${p.id}')">حذف</button></td>
+      </tr>
+    `).join("") : `<tr><td colspan="5" style="text-align:center;color:#64748b;">لا توجد خطط مسجلة في هذا الأسبوع</td></tr>`;
+  }
+
+  function refreshMentorFilter() {
+    const sel = document.getElementById("mentorFilter");
+    const prev = sel.value || "all";
+    const mentors = usersCache.filter(u => u.role === "mentor").sort((a, b) => a.name.localeCompare(b.name, "ar"));
+    sel.innerHTML = `<option value="all">جميع الموجهين</option>` + mentors.map(m => `<option value="${escapeHtml(m.user)}">${escapeHtml(m.name)}</option>`).join("");
+    sel.value = mentors.some(m => m.user === prev) ? prev : "all";
+  }
+
+  function refreshDispatchTargets() {
+    const sel = document.getElementById("dispatchTargetUser");
+    if (!sel) return;
+    const prev = sel.value;
+    const mentors = usersCache.filter(u => u.role === "mentor").sort((a, b) => a.name.localeCompare(b.name, "ar"));
+    sel.innerHTML = mentors.map(m => `<option value="${escapeHtml(m.user)}">${escapeHtml(m.name)}</option>`).join("");
+    if (prev && mentors.some(m => m.user === prev)) sel.value = prev;
+  }
+
+  function getAdminMatrixData() {
+    const filter = document.getElementById("mentorFilter").value;
+    const weekPlans = plansCache.filter(p => p.week === viewWeek && matchesMentorFilter(p, filter));
+    const mentors = usersCache
+      .filter(u => u.role === "mentor" && (filter === "all" || u.user === filter))
+      .map(u => u.name);
+    const names = Array.from(new Set([...mentors, ...weekPlans.map(p => p.mentorName)])).sort((a, b) => a.localeCompare(b, "ar"));
+    return { weekPlans, names, filter };
+  }
+
+  function renderAdminMatrix() {
+    const { weekPlans, names, filter } = getAdminMatrixData();
+
+    const summaryEl = document.getElementById("adminFilterSummary");
+    if (summaryEl) {
+      const mentorObj = usersCache.find(u => u.user === filter);
+      const label = filter === "all" ? "جميع الموجهين" : (mentorObj?.name || filter);
+      const totalForMentor = filter === "all"
+        ? plansCache.length
+        : plansCache.filter(p => matchesMentorFilter(p, filter)).length;
+      summaryEl.innerHTML = `
+        <span><strong>العرض:</strong> ${escapeHtml(label)} • <strong>خطط هذا الأسبوع:</strong> ${weekPlans.length}</span>
+        <span><strong>إجمالي خطط الموجه المسجلة:</strong> ${totalForMentor}</span>
+      `;
+    }
+
+    const headCells = DAYS.map((d, i) => {
+      const dateShort = shiftIsoDays(viewWeek, i).slice(5).replace("-", "/");
+      return `<th>${d}<br><small>(${dateShort})</small></th>`;
+    }).join("");
+    document.getElementById("adminMatrixHead").innerHTML = `<tr><th>اسم الموجه</th>${headCells}</tr>`;
+
+    const body = document.getElementById("adminMatrixBody");
+    body.innerHTML = names.length ? names.map(name => {
+      const cells = DAYS.map(day => {
+        const items = weekPlans.filter(p => p.mentorName === name && p.day === day);
+        if (!items.length) return `<td style="text-align:center;color:#94a3b8;">-</td>`;
+        const boxes = items.map(p => `
+          <div class="plan-box">
+            <div><strong>${escapeHtml(p.school)}</strong></div>
+            <div class="plan-type">${escapeHtml(p.type)}</div>
+            ${p.notes ? `<div style="font-size:11.5px;color:#475569;">${escapeHtml(p.notes)}</div>` : ""}
+          </div>
+        `).join("");
+        return `<td>${boxes}</td>`;
+      }).join("");
+      return `<tr><td>${escapeHtml(name)}</td>${cells}</tr>`;
+    }).join("") : `<tr><td colspan="6" style="text-align:center;color:#64748b;">لا توجد خطط أو موجهون في هذا الأسبوع</td></tr>`;
+  }
+
+  function buildAdminExcelHtml() {
+    const { weekPlans, names } = getAdminMatrixData();
+
+    const headCells = DAYS.map((d, i) => {
+      const dateShort = shiftIsoDays(viewWeek, i).slice(5).replace("-", "/");
+      return `<th>${d} (${dateShort})</th>`;
+    }).join("");
+
+    const rows = names.length ? names.map(name => {
+      const cells = DAYS.map(day => {
+        const items = weekPlans.filter(p => p.mentorName === name && p.day === day);
+        if (!items.length) return `<td>-</td>`;
+        const html = items.map(p =>
+          `<strong>${escapeHtml(p.school)}</strong><br>${escapeHtml(p.type)}${p.notes ? `<br>${escapeHtml(p.notes)}` : ""}`
+        ).join("<hr>");
+        return `<td>${html}</td>`;
+      }).join("");
+      return `<tr><td><strong>${escapeHtml(name)}</strong></td>${cells}</tr>`;
+    }).join("") : `<tr><td colspan="6">لا توجد خطط في هذا الأسبوع</td></tr>`;
+
+    return `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office"
+            xmlns:x="urn:schemas-microsoft-com:office:excel"
+            xmlns="http://www.w3.org/TR/REC-html40">
+      <head>
+        <meta charset="UTF-8">
+        <style>
+          @page { size: A4 landscape; margin: 10mm; }
+          body { font-family: Tahoma, sans-serif; direction: rtl; }
+          h3 { text-align: center; color: #1e3a8a; margin-bottom: 10px; }
+          table { width: 100%; border-collapse: collapse; font-size: 12px; }
+          th, td { border: 1px solid #334155; padding: 6px; text-align: right; vertical-align: top; }
+          th { background: #e2e8f0; color: #1e3a8a; text-align: center; }
+        </style>
+      </head>
+      <body>
+        <h3>جدول خطط الموجهين الأسبوعي (${escapeHtml(viewWeek)})</h3>
+        <table border="1" dir="rtl">
+          <thead><tr><th>اسم الموجه</th>${headCells}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </body>
+      </html>
+    `;
+  }
+
+  window.appExportExcel = function() {
+    if (!currentUser || currentUser.role !== "admin") return;
+
+    const blob = new Blob(["\ufeff", buildAdminExcelHtml()], { type: "application/vnd.ms-excel;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `خطط_الموجهين_${viewWeek}.xls`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  window.appPrintExcel = function() {
+    if (!currentUser || currentUser.role !== "admin") return;
+
+    if (window.AndroidPrint && window.AndroidPrint.printHtml) {
+      window.AndroidPrint.printHtml(buildAdminExcelHtml(), `خطط_الموجهين_Excel_${viewWeek}`);
+      return;
+    }
+
+    const printWin = window.open("", "_blank", "width=1100,height=750");
+    if (!printWin) {
+      alert("يرجى السماح بالنوافذ المنبثقة لطباعة ملف Excel");
+      return;
+    }
+    printWin.document.open();
+    printWin.document.write(buildAdminExcelHtml());
+    printWin.document.close();
+    printWin.focus();
+    setTimeout(() => {
+      printWin.print();
+    }, 350);
+  };
+
+  function renderUsersTable() {
+    document.getElementById("usersTableBody").innerHTML = usersCache.map(u => `
+      <tr>
+        <td>${escapeHtml(u.name)}</td>
+        <td>${escapeHtml(u.user)}</td>
+        <td><code>${escapeHtml(u.pass)}</code></td>
+        <td>${u.role === "admin" ? "مسؤول" : "موجه"}</td>
+        <td>
+          <button class="btn-warning" onclick="window.appEditPass('${u.user}','${escapeHtml(u.name)}')">تغيير كلمة السر</button>
+          ${u.user !== currentUser.user ? `<button class="btn-danger" onclick="window.appDeleteUser('${u.user}')">حذف</button>` : ""}
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  window.appAddUser = async function() {
+    const name = document.getElementById("newName").value.trim();
+    const user = document.getElementById("newUser").value.trim().toLowerCase().replace(/\s+/g, "");
+    const pass = document.getElementById("newPass").value.trim();
+    const role = document.getElementById("newRole").value;
+    if (!name || !user || !pass) { alert("يرجى تعبئة جميع الحقول"); return; }
+    await setDoc(doc(db, "users", user), { user, pass, name, role });
+    document.getElementById("newName").value = "";
+    document.getElementById("newUser").value = "";
+    document.getElementById("newPass").value = "";
+  };
+
+  window.appEditPass = async function(user, name) {
+    const pass = prompt(`كلمة السر الجديدة لـ (${name}):`);
+    if (pass && pass.trim()) await updateDoc(doc(db, "users", user), { pass: pass.trim() });
+  };
+
+  window.appDeleteUser = async function(user) {
+    if (confirm("حذف الحساب؟")) await deleteDoc(doc(db, "users", user));
+  };
+
+  window.appSendDispatch = async function() {
+    if (!currentUser || currentUser.role !== "admin") return;
+    const kind = document.getElementById("dispatchKind").value;
+    const scopeVal = document.getElementById("dispatchScope").value;
+    const targetUser = scopeVal === "all" ? "all" : document.getElementById("dispatchTargetUser").value;
+    const mentorObj = usersCache.find(u => u.user === targetUser);
+    const targetName = scopeVal === "all" ? "جميع الموجهين" : (mentorObj?.name || targetUser);
+    const title = document.getElementById("dispatchTitle").value.trim();
+    const body = document.getElementById("dispatchBody").value.trim();
+    const dueDate = kind === "task" ? document.getElementById("dispatchDueDate").value : "";
+
+    if (!title || !body) { alert("يرجى إدخال العنوان والتفاصيل"); return; }
+    if (scopeVal === "private" && !targetUser) { alert("يرجى اختيار الموجه"); return; }
+
+    await addDoc(collection(db, "admin_dispatches"), {
+      kind,
+      scope: scopeVal,
+      targetUser,
+      targetName,
+      title,
+      body,
+      dueDate,
+      createdAt: Date.now(),
+      readBy: [],
+      completedBy: []
+    });
+
+    document.getElementById("dispatchTitle").value = "";
+    document.getElementById("dispatchBody").value = "";
+    document.getElementById("dispatchDueDate").value = "";
+    alert("تم الإرسال بنجاح");
+  };
+
+  window.appDeleteDispatch = async function(id) {
+    if (confirm("حذف هذه الرسالة/المهمة؟")) await deleteDoc(doc(db, "admin_dispatches", id));
+  };
+
+  window.appMarkDispatchRead = async function(id) {
+    await updateDoc(doc(db, "admin_dispatches", id), { readBy: arrayUnion(currentUser.user) });
+  };
+
+  window.appCompleteDispatchTask = async function(id) {
+    await updateDoc(doc(db, "admin_dispatches", id), {
+      readBy: arrayUnion(currentUser.user),
+      completedBy: arrayUnion(currentUser.user)
+    });
+  };
+
+  function startDispatchesListener() {
+    if (unsubDispatches) unsubDispatches();
+    const q = query(collection(db, "admin_dispatches"), orderBy("createdAt", "desc"));
+    unsubDispatches = onSnapshot(q, snap => {
+      dispatchesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (currentUser?.role === "admin") renderAdminDispatches();
+      else renderMentorDispatches();
+    });
+  }
+
+  function renderAdminDispatches() {
+    const container = document.getElementById("adminDispatchesList");
+    if (!container) return;
+    if (!dispatchesCache.length) {
+      container.innerHTML = `<p style="color:var(--muted);">لا توجد رسائل أو مهام مرسلة بعد.</p>`;
+      return;
+    }
+    container.innerHTML = dispatchesCache.map(item => {
+      const kindBadge = item.kind === "task"
+        ? `<span class="badge badge-task">مهمة</span>`
+        : `<span class="badge badge-msg">رسالة</span>`;
+      const scopeBadge = item.scope === "all"
+        ? `<span class="badge badge-all">جماعية</span>`
+        : `<span class="badge badge-private">خاصة: ${escapeHtml(item.targetName)}</span>`;
+      const doneCount = (item.completedBy || []).length;
+      return `
+        <div class="dispatch-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div>${kindBadge}${scopeBadge}<strong>${escapeHtml(item.title)}</strong></div>
+            <button class="btn-danger" onclick="window.appDeleteDispatch('${item.id}')">حذف</button>
+          </div>
+          <div style="margin-top:6px; color:var(--muted);">${escapeHtml(item.body)}</div>
+          <div style="margin-top:6px; font-size:12px; color:var(--muted);">
+            ${item.dueDate ? `الاستحقاق: ${escapeHtml(item.dueDate)} • ` : ""}
+            قراءة: ${(item.readBy || []).length} • إنجاز: ${doneCount}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderMentorDispatches() {
+    const container = document.getElementById("mentorDispatchesList");
+    const badge = document.getElementById("unreadBadge");
+    if (!container) return;
+
+    const mine = dispatchesCache.filter(d => d.scope === "all" || d.targetUser === currentUser.user);
+    const unread = mine.filter(d => !(d.readBy || []).includes(currentUser.user)).length;
+    if (badge) badge.textContent = String(unread);
+
+    if (!mine.length) {
+      container.innerHTML = `<p style="color:var(--muted); margin:0;">لا توجد رسائل أو مهام واردة.</p>`;
+      return;
+    }
+
+    container.innerHTML = mine.map(item => {
+      const isRead = (item.readBy || []).includes(currentUser.user);
+      const isDone = (item.completedBy || []).includes(currentUser.user);
+      const kindBadge = item.kind === "task"
+        ? `<span class="badge badge-task">مهمة</span>`
+        : `<span class="badge badge-msg">رسالة</span>`;
+      const scopeBadge = item.scope === "all"
+        ? `<span class="badge badge-all">جماعية</span>`
+        : `<span class="badge badge-private">خاصة</span>`;
+
+      return `
+        <div class="dispatch-item" style="${!isRead ? "border-color:var(--primary); background:#eff6ff;" : ""}">
+          <div>${kindBadge}${scopeBadge}<strong>${escapeHtml(item.title)}</strong></div>
+          <div style="margin-top:6px;">${escapeHtml(item.body)}</div>
+          ${item.dueDate ? `<div style="margin-top:4px; font-size:12px; color:#92400e;">تاريخ الاستحقاق: ${escapeHtml(item.dueDate)}</div>` : ""}
+          <div class="dispatch-actions">
+            ${!isRead ? `<button class="btn-primary" onclick="window.appMarkDispatchRead('${item.id}')">تأكيد القراءة</button>` : `<span style="font-size:12px; color:var(--muted);">تمت القراءة</span>`}
+            ${item.kind === "task" ? (
+              !isDone
+                ? `<button class="btn-success" onclick="window.appCompleteDispatchTask('${item.id}')">تم الإنجاز</button>`
+                : `<span style="font-size:12px; color:var(--success); font-weight:700;">✓ منجزة</span>`
+            ) : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  window.appPrint = function() {
+    if (window.AndroidPrint && window.AndroidPrint.print) window.AndroidPrint.print();
+    else window.print();
+  };
+
+  window.onload = async () => {
+    const saved = localStorage.getItem("wp_session_user");
+    if (saved) {
+      const snap = await getDoc(doc(db, "users", saved));
+      if (snap.exists()) { currentUser = snap.data(); openApp(); }
+    }
+  };
+</script>
+</body>
+</html>
